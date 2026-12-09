@@ -9,13 +9,16 @@ function AllocationsHandler(db) {
     const allocationsDAO = new AllocationsDAO(db);
 
     this.displayAllocations = (req, res, next) => {
-        /*
-        // Fix for A4 Insecure DOR -  take user id from session instead of from URL param
-        const { userId } = req.session;
-        */
-        const {
-            userId
-        } = req.params;
+        // Fix A4 — IDOR: беремо userId із сесії, а не з URL. Параметр у шляху
+        // дозволяємо лише якщо він збігається з власним id (інакше — заборона).
+        const sessionUserId = req.session.userId;
+        if (req.params.userId && parseInt(req.params.userId, 10) !== parseInt(sessionUserId, 10)) {
+            return res.status(403).render("error-template", {
+                error: "Access denied: ви можете переглядати лише власні розподіли.",
+                environmentalScripts
+            });
+        }
+        const userId = sessionUserId;
         const {
             threshold
         } = req.query;

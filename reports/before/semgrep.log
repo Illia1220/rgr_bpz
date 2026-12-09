@@ -1,0 +1,97 @@
+Unable to find image 'semgrep/semgrep:1.95.0' locally
+1.95.0: Pulling from semgrep/semgrep
+297822f8b9e6: Pulling fs layer
+86b0392f436f: Pulling fs layer
+b38210f4b7a0: Pulling fs layer
+8ab274ca08b3: Pulling fs layer
+7b476cecf60a: Pulling fs layer
+2354f315016c: Pulling fs layer
+d04b131d66f1: Pulling fs layer
+cf04c63912e1: Pulling fs layer
+fc0ffed34bdb: Pulling fs layer
+a32a1cc8f436: Pulling fs layer
+b2ace4ad7db9: Pulling fs layer
+1d05b56d551f: Pulling fs layer
+a52f8fc6bd5a: Pulling fs layer
+d831ccc6cfbb: Pulling fs layer
+1a20e2ae4ab2: Pulling fs layer
+45cb82cfe61e: Pulling fs layer
+a7dbb65c9dcf: Pulling fs layer
+0509078b07b1: Pulling fs layer
+297822f8b9e6: Download complete
+86b0392f436f: Download complete
+8ab274ca08b3: Download complete
+7b476cecf60a: Download complete
+d04b131d66f1: Download complete
+b38210f4b7a0: Download complete
+2354f315016c: Download complete
+a52f8fc6bd5a: Download complete
+1d05b56d551f: Download complete
+b2ace4ad7db9: Download complete
+45cb82cfe61e: Download complete
+d831ccc6cfbb: Download complete
+cf04c63912e1: Download complete
+0509078b07b1: Download complete
+cf04c63912e1: Pull complete
+a7dbb65c9dcf: Download complete
+297822f8b9e6: Pull complete
+fc0ffed34bdb: Download complete
+8ab274ca08b3: Pull complete
+7b476cecf60a: Pull complete
+b38210f4b7a0: Pull complete
+a32a1cc8f436: Download complete
+2354f315016c: Pull complete
+1a20e2ae4ab2: Download complete
+86b0392f436f: Pull complete
+a32a1cc8f436: Pull complete
+1d05b56d551f: Pull complete
+45cb82cfe61e: Pull complete
+d831ccc6cfbb: Pull complete
+0509078b07b1: Pull complete
+fc0ffed34bdb: Pull complete
+a52f8fc6bd5a: Pull complete
+b2ace4ad7db9: Pull complete
+a7dbb65c9dcf: Pull complete
+1a20e2ae4ab2: Pull complete
+d04b131d66f1: Pull complete
+Digest: sha256:30e6afa99ebd8e7b4115d4904898108eb4bf77025819e9263f09cf14e6f6e549
+Status: Downloaded newer image for semgrep/semgrep:1.95.0
+METRICS: Using configs from the Registry (like --config=p/ci) reports pseudonymous rule metrics to semgrep.dev.
+To disable Registry rule metrics, use "--metrics=off".
+Using configs only from local files (like --config=xyz.yml) does not enable metrics.
+
+More information: https://semgrep.dev/docs/metrics
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 116 files tracked by git with 598 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      48      78          Community     598                                                                
+  js               68      27                                                                                           
+  html              1      24                                                                                           
+  json              3       6                                                                                           
+  yaml             24       5                                                                                           
+  dockerfile        4       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+Some files were skipped or only partially analyzed.
+  Scan was limited to files tracked by git.
+  Partially scanned: 10 files only partially analyzed due to parsing or internal Semgrep errors
+  Scan skipped: 2 files matching --exclude patterns, 36 files matching .semgrepignore patterns
+  For a full list of skipped files, run semgrep with the --verbose flag.
+
+Ran 148 rules on 78 files: 26 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+📢 Too many findings? Try Semgrep Pro for more powerful queries and less noise.
+   See https://sg.run/false-positives.

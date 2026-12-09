@@ -1,0 +1,27 @@
+Unable to find image 'zricethezav/gitleaks:v8.21.2' locally
+v8.21.2: Pulling from zricethezav/gitleaks
+fc8982b2c80c: Pulling fs layer
+188a7166e459: Pulling fs layer
+f927b156b724: Pulling fs layer
+0791a6a1e667: Pulling fs layer
+fc8982b2c80c: Download complete
+188a7166e459: Download complete
+f927b156b724: Download complete
+0791a6a1e667: Download complete
+188a7166e459: Pull complete
+aa2e16b01460: Download complete
+fc8982b2c80c: Pull complete
+f927b156b724: Pull complete
+0791a6a1e667: Pull complete
+Digest: sha256:0e99e8821643ea5b235718642b93bb32486af9c8162c8b8731f7cbdc951a7f46
+Status: Downloaded newer image for zricethezav/gitleaks:v8.21.2
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m12:49PM[0m [32mINF[0m 1 commits scanned.
+[90m12:49PM[0m [32mINF[0m scan completed in 206ms
+[90m12:49PM[0m [31mWRN[0m leaks found: 3

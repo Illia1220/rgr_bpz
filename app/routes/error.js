@@ -6,9 +6,11 @@ const errorHandler = (err, req, res,next) => {
 
     console.error(err.message);
     console.error(err.stack);
-    res.status(500);
+    // Fix A8 — некоректний/відсутній CSRF-токен має давати 403, а не 500
+    const status = err.code === "EBADCSRFTOKEN" ? 403 : 500;
+    res.status(status);
     res.render("error-template", {
-        error: err
+        error: status === 403 ? new Error("Invalid or missing CSRF token") : err
     });
 };
 

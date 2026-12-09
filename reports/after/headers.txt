@@ -1,0 +1,7 @@
+=== HEADERS (fixed) ===
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=86400
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+X-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+set-cookie: sessionId=s%3AMvUs66_nVzEJMBerRTClfPxYmDpviyqm.7lkBkB8SMCqzJrLFf%2B8Gd8%2BOt7SBLU46g6kRBglOGgw; Path=/; HttpOnly; SameSite=Lax

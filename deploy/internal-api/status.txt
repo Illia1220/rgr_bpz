@@ -1,0 +1,2 @@
+internal-billing-api status: OK
+db_admin_token=FAKE-TOKEN-0000-ONLY-FOR-LAB (SYNTHETIC DATA for SSRF demonstration)

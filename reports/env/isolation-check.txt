@@ -1,0 +1,10 @@
+# 2026-12-09T12:31:13Z
+SERVICE        IMAGE               PORTS
+internal-api   nginx:1.27-alpine   80/tcp
+mongo          mongo:4.4           27017/tcp
+proxy          nginx:1.27-alpine   127.0.0.1:4000->80/tcp
+web            rgr-nodegoat-web    4000/tcp
+
+backend internal=true
+egress test web -> example.com:
+wget: bad address 'example.com'

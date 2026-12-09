@@ -10,6 +10,7 @@ services:
     command: sh -c "until nc -z -w 2 mongo 27017; do sleep 2; done && node artifacts/db-reset.js && npm start"
     networks: [backend]
     depends_on: [mongo]
+    restart: unless-stopped
 
   mongo:
     image: mongo:4.4

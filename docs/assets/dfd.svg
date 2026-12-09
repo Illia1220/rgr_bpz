@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="680" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1a2332">DFD / Модель загроз — OWASP NodeGoat (ізольований стенд)</text>
+  <text x="500" y="56" text-anchor="middle" font-size="13" fill="#5a6472">Рівень 1. Довірчі межі показані пунктиром. STRIDE-мітки — на потоках даних.</text>
+
+  <!-- External trust boundary -->
+  <rect x="24" y="80" width="952" height="560" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 5" rx="10"/>
+  <text x="40" y="100" font-size="12" font-weight="700" fill="#c0392b">Довірча межа: хост-машина (лише 127.0.0.1:4000)</text>
+
+  <!-- Docker network boundary -->
+  <rect x="300" y="120" width="660" height="500" fill="#f7fbff" stroke="#2471a3" stroke-width="2" stroke-dasharray="6 4" rx="10"/>
+  <text x="318" y="142" font-size="12" font-weight="700" fill="#2471a3">Мережа Docker "backend" (internal=true, без шлюзу в Інтернет)</text>
+
+  <!-- External entity: Analyst/User -->
+  <rect x="50" y="300" width="150" height="70" fill="#fdebd0" stroke="#e67e22" stroke-width="2" rx="4"/>
+  <text x="125" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#784212">Користувач /</text>
+  <text x="125" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#784212">аналітик (ЗС)</text>
+
+  <!-- Proxy -->
+  <ellipse cx="400" cy="335" rx="70" ry="42" fill="#d6eaf8" stroke="#2471a3" stroke-width="2"/>
+  <text x="400" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5276">nginx</text>
+  <text x="400" y="348" text-anchor="middle" font-size="12" fill="#1a5276">reverse proxy</text>
+
+  <!-- Web app process -->
+  <ellipse cx="620" cy="335" rx="85" ry="48" fill="#d5f5e3" stroke="#1e8449" stroke-width="2"/>
+  <text x="620" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#145a32">Node.js / Express</text>
+  <text x="620" y="346" text-anchor="middle" font-size="12" fill="#145a32">NodeGoat (web)</text>
+  <text x="620" y="362" text-anchor="middle" font-size="11" fill="#145a32">процес застосунку</text>
+
+  <!-- MongoDB datastore -->
+  <g>
+    <rect x="820" y="200" width="120" height="60" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+    <line x1="820" y1="212" x2="940" y2="212" stroke="#b7950b" stroke-width="2"/>
+    <text x="880" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#7d6608">MongoDB</text>
+  </g>
+  <!-- internal-api datastore/service -->
+  <ellipse cx="880" cy="470" rx="72" ry="40" fill="#fadbd8" stroke="#c0392b" stroke-width="2"/>
+  <text x="880" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="#922b21">internal-api</text>
+  <text x="880" y="482" text-anchor="middle" font-size="11" fill="#922b21">(ціль SSRF)</text>
+
+  <!-- Flows -->
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34495e"/></marker>
+  </defs>
+  <g stroke="#34495e" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="200" y1="335" x2="328" y2="335"/>
+    <line x1="470" y1="335" x2="533" y2="335"/>
+    <line x1="700" y1="310" x2="818" y2="250"/>
+    <line x1="695" y1="365" x2="812" y2="450"/>
+  </g>
+
+  <!-- Flow labels with STRIDE -->
+  <text x="264" y="325" text-anchor="middle" font-size="11" fill="#2c3e50">HTTPS/HTTP</text>
+  <text x="264" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#c0392b">S T R I</text>
+  <text x="500" y="325" text-anchor="middle" font-size="11" fill="#2c3e50">HTTP 4000</text>
+  <text x="500" y="312" text-anchor="middle" font-size="10" font-weight="700" fill="#c0392b">T I</text>
+  <text x="770" y="268" text-anchor="middle" font-size="11" fill="#2c3e50">запити БД</text>
+  <text x="762" y="283" text-anchor="middle" font-size="10" font-weight="700" fill="#c0392b">T I (NoSQLi)</text>
+  <text x="762" y="405" text-anchor="middle" font-size="11" fill="#2c3e50">вихідний запит</text>
+  <text x="762" y="420" text-anchor="middle" font-size="10" font-weight="700" fill="#c0392b">I E (SSRF)</text>
+
+  <!-- Legend -->
+  <rect x="50" y="470" width="230" height="150" fill="#ffffff" stroke="#bdc3c7" rx="6"/>
+  <text x="60" y="490" font-size="12" font-weight="700" fill="#2c3e50">STRIDE</text>
+  <text x="60" y="510" font-size="11" fill="#2c3e50">S — Spoofing (підміна)</text>
+  <text x="60" y="528" font-size="11" fill="#2c3e50">T — Tampering (підробка)</text>
+  <text x="60" y="546" font-size="11" fill="#2c3e50">R — Repudiation</text>
+  <text x="60" y="564" font-size="11" fill="#2c3e50">I — Info Disclosure</text>
+  <text x="60" y="582" font-size="11" fill="#2c3e50">D — DoS</text>
+  <text x="60" y="600" font-size="11" fill="#2c3e50">E — Elevation of Privilege</text>
+</svg>

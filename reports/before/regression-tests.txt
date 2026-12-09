@@ -1,0 +1,162 @@
+✖ V1 SSJS-ін'єкція (eval) у /contributions не виконує код (1555.453958ms)
+✖ V2 NoSQL-ін'єкція ($where) у /allocations не повертає чужі дані (27.407875ms)
+✖ V3 IDOR: user1 не бачить розподіли user2 через /allocations/3 (4.596666ms)
+✖ V4 SSRF: /research не звертається до внутрішнього сервісу (6.979125ms)
+✖ V5 Open redirect: /learn не перенаправляє на сторонній домен (1.968542ms)
+✖ V6 Broken access control: звичайний користувач не має доступу до /benefits (5.595583ms)
+✔ V7 Stored XSS: тег <script> у /memos не рендериться як активний (18.616334ms)
+✖ V8 CSRF: POST /profile без токена відхиляється (3.530583ms)
+✖ V9 Сесійна cookie має HttpOnly і не розкриває технологію (0.586292ms)
+✖ V10 Заголовки безпеки та відсутність X-Powered-By (2.054209ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1722.32275
+
+✖ failing tests:
+
+test at tests/security/regression.test.mjs:40:1
+✖ V1 SSJS-ін'єкція (eval) у /contributions не виконує код (1555.453958ms)
+  AssertionError [ERR_ASSERTION]: сервер виконав переданий JavaScript (відповідь через 1512 мс)
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:58:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:61:1
+✖ V2 NoSQL-ін'єкція ($where) у /allocations не повертає чужі дані (27.407875ms)
+  AssertionError [ERR_ASSERTION]: ін'єкція повернула розподіли: Node Goat Admin, John Doe, Will Smith
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:64:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:70:1
+✖ V3 IDOR: user1 не бачить розподіли user2 через /allocations/3 (4.596666ms)
+  AssertionError [ERR_ASSERTION]: сторінка показала дані іншого користувача
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:72:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:75:1
+✖ V4 SSRF: /research не звертається до внутрішнього сервісу (6.979125ms)
+  AssertionError [ERR_ASSERTION]: відповідь містить дані внутрішнього API
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:78:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:81:1
+✖ V5 Open redirect: /learn не перенаправляє на сторонній домен (1.968542ms)
+  AssertionError [ERR_ASSERTION]: редирект на https://evil.example/phish
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:87:1
+✖ V6 Broken access control: звичайний користувач не має доступу до /benefits (5.595583ms)
+  AssertionError [ERR_ASSERTION]: сторінка адміністратора доступна user1
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:89:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:105:1
+✖ V8 CSRF: POST /profile без токена відхиляється (3.530583ms)
+  AssertionError [ERR_ASSERTION]: запит без CSRF-токена прийнято (статус 200)
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:111:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:114:1
+✖ V9 Сесійна cookie має HttpOnly і не розкриває технологію (0.586292ms)
+  AssertionError [ERR_ASSERTION]: стандартна назва connect.sid розкриває Express
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:117:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/security/regression.test.mjs:120:1
+✖ V10 Заголовки безпеки та відсутність X-Powered-By (2.054209ms)
+  AssertionError [ERR_ASSERTION]: X-Powered-By розкриває Express
+  
+  'Express' !== null
+  
+      at TestContext.<anonymous> (file:///Users/betpublic/Library/Application%20Support/Claude/scratch-workspaces/3ff5682f-033f-4ca9-bba3-ac2637b9fd61/ac842dd1-21ac-492e-85c1-987cdac3fe4d/scratch-2026-12-09-56165a/nodegoat/tests/security/regression.test.mjs:122:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

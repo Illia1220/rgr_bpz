@@ -1,0 +1,18 @@
+✔ V1 SSJS-ін'єкція (eval) у /contributions не виконує код (49.540875ms)
+✔ V2 NoSQL-ін'єкція ($where) у /allocations не повертає чужі дані (8.175917ms)
+✔ V3 IDOR: user1 не бачить розподіли user2 через /allocations/3 (3.324625ms)
+✔ V4 SSRF: /research не звертається до внутрішнього сервісу (5023.531625ms)
+✔ V5 Open redirect: /learn не перенаправляє на сторонній домен (8.391166ms)
+✔ V6 Broken access control: звичайний користувач не має доступу до /benefits (5.567583ms)
+✔ V7 Stored XSS: тег <script> у /memos не рендериться як активний (38.744416ms)
+✔ V8 CSRF: POST /profile без токена відхиляється (4.623542ms)
+✔ V9 Сесійна cookie має HttpOnly і не розкриває технологію (0.396458ms)
+✔ V10 Заголовки безпеки та відсутність X-Powered-By (3.091916ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5243.383666
