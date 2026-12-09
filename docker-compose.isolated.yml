@@ -1,0 +1,38 @@
+# Ізольоване середовище РГР: застосунок і БД не мають маршруту до зовнішньої мережі.
+# Доступ ззовні — лише через reverse proxy, опублікований на 127.0.0.1:4000.
+name: rgr-nodegoat
+services:
+  web:
+    build: .
+    environment:
+      NODE_ENV: ${NODE_ENV:-}
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+    command: sh -c "until nc -z -w 2 mongo 27017; do sleep 2; done && node artifacts/db-reset.js && npm start"
+    networks: [backend]
+    depends_on: [mongo]
+
+  mongo:
+    image: mongo:4.4
+    user: mongodb
+    networks: [backend]
+
+  # Синтетичний «внутрішній» сервіс, недоступний ззовні — ціль для демонстрації SSRF
+  internal-api:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./deploy/internal-api:/usr/share/nginx/html:ro
+    networks: [backend]
+
+  proxy:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:4000:80"
+    networks: [backend, edge]
+    depends_on: [web]
+
+networks:
+  backend:
+    internal: true   # без шлюзу в Інтернет
+  edge: {}
