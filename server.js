@@ -96,10 +96,10 @@ MongoClient.connect(db, (err, db) => {
 
 
     // Initializing marked library
-    // Fix for A9 - Insecure Dependencies
-    marked.setOptions({
-        sanitize: true
-    });
+    // Fix for A06:2021 - Vulnerable and Outdated Components (CVE-2016-10531,
+    // CVE-2017-1000427): marked 0.3.5 "sanitize:true" could be bypassed and is
+    // removed upstream. We rely on template auto-escaping (below) for output
+    // safety instead of marked's deprecated sanitizer.
     app.locals.marked = marked;
 
     // Application routes
@@ -107,12 +107,11 @@ MongoClient.connect(db, (err, db) => {
 
     // Template system setup
     swig.setDefaults({
-        // Autoescape disabled
-        autoescape: false
-        /*
-        // Fix for A3 - XSS, enable auto escaping
-        autoescape: true // default value
-        */
+        // Fix for A03:2021 - Injection (Stored/Reflected XSS, CWE-79):
+        // enable template auto-escaping so every {{ value }} is HTML-encoded.
+        // Trusted server-generated HTML (e.g. environmentalScripts) is marked
+        // explicitly with the |safe filter in the templates.
+        autoescape: true
     });
 
     // Insecure HTTP connection

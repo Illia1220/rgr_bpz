@@ -283,7 +283,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -762,7 +762,7 @@
       ],
       "fixAvailable": {
         "name": "mongodb",
-        "version": "7.10.0",
+        "version": "7.10.1",
         "isSemVerMajor": true
       }
     },
@@ -1087,7 +1087,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -1530,7 +1530,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -1876,7 +1876,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -3921,7 +3921,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -3953,7 +3953,7 @@
       ],
       "fixAvailable": {
         "name": "mongodb",
-        "version": "7.10.0",
+        "version": "7.10.1",
         "isSemVerMajor": true
       }
     },
@@ -3973,7 +3973,7 @@
       ],
       "fixAvailable": {
         "name": "mongodb",
-        "version": "7.10.0",
+        "version": "7.10.1",
         "isSemVerMajor": true
       }
     },
@@ -4680,7 +4680,7 @@
         "express",
         "request"
       ],
-      "range": "<=6.15.4",
+      "range": "<=6.15.5",
       "nodes": [
         "node_modules/grunt-retire/node_modules/qs",
         "node_modules/npm/node_modules/request/node_modules/qs",
@@ -4969,12 +4969,29 @@
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
           },
           "range": ">=2.0.0-alpha <5.7.2"
+        },
+        {
+          "source": 1253090,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<5.7.3"
         }
       ],
       "effects": [
         "npm"
       ],
-      "range": "2.0.0-alpha - 5.7.1",
+      "range": "<=5.7.2",
       "nodes": [
         "node_modules/fsevents/node_modules/semver",
         "node_modules/npm/node_modules/semver",

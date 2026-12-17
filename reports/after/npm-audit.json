@@ -283,7 +283,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -762,7 +762,7 @@
       ],
       "fixAvailable": {
         "name": "mongodb",
-        "version": "7.10.0",
+        "version": "7.10.1",
         "isSemVerMajor": true
       }
     },
@@ -1087,7 +1087,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -1530,7 +1530,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -1876,7 +1876,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -3398,120 +3398,6 @@
       ],
       "fixAvailable": false
     },
-    "marked": {
-      "name": "marked",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1093507,
-          "name": "marked",
-          "dependency": "marked",
-          "title": "Marked vulnerable to XSS from data URIs",
-          "url": "https://github.com/advisories/GHSA-7px7-7xjx-hxm8",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-79"
-          ],
-          "cvss": {
-            "score": 6.1,
-            "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
-          },
-          "range": "<0.3.7"
-        },
-        {
-          "source": 1093520,
-          "name": "marked",
-          "dependency": "marked",
-          "title": "Sanitization bypass using HTML Entities in marked",
-          "url": "https://github.com/advisories/GHSA-vfvf-mqq8-rwqc",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-79"
-          ],
-          "cvss": {
-            "score": 6.1,
-            "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
-          },
-          "range": "<0.3.6"
-        },
-        {
-          "source": 1093522,
-          "name": "marked",
-          "dependency": "marked",
-          "title": "Regular Expression Denial of Service in marked",
-          "url": "https://github.com/advisories/GHSA-x5pg-88wf-qq4p",
-          "severity": "high",
-          "cwe": [
-            "CWE-400"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<0.3.9"
-        },
-        {
-          "source": 1095051,
-          "name": "marked",
-          "dependency": "marked",
-          "title": "Inefficient Regular Expression Complexity in marked",
-          "url": "https://github.com/advisories/GHSA-rrrm-qjm4-v8hf",
-          "severity": "high",
-          "cwe": [
-            "CWE-400",
-            "CWE-1333"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<4.0.10"
-        },
-        {
-          "source": 1095052,
-          "name": "marked",
-          "dependency": "marked",
-          "title": "Inefficient Regular Expression Complexity in marked",
-          "url": "https://github.com/advisories/GHSA-5v2h-r2cx-5xgj",
-          "severity": "high",
-          "cwe": [
-            "CWE-1333"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-          },
-          "range": "<4.0.10"
-        },
-        {
-          "source": 1105067,
-          "name": "marked",
-          "dependency": "marked",
-          "title": "Marked allows Regular Expression Denial of Service (ReDoS) attacks",
-          "url": "https://github.com/advisories/GHSA-p9wx-2529-fp83",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-1333"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<0.3.17"
-        }
-      ],
-      "effects": [],
-      "range": "<=4.0.9",
-      "nodes": [
-        "node_modules/marked"
-      ],
-      "fixAvailable": {
-        "name": "marked",
-        "version": "0.3.19",
-        "isSemVerMajor": false
-      }
-    },
     "meow": {
       "name": "meow",
       "severity": "high",
@@ -3921,7 +3807,7 @@
       ],
       "fixAvailable": {
         "name": "cypress",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "isSemVerMajor": true
       }
     },
@@ -3953,7 +3839,7 @@
       ],
       "fixAvailable": {
         "name": "mongodb",
-        "version": "7.10.0",
+        "version": "7.10.1",
         "isSemVerMajor": true
       }
     },
@@ -3973,7 +3859,7 @@
       ],
       "fixAvailable": {
         "name": "mongodb",
-        "version": "7.10.0",
+        "version": "7.10.1",
         "isSemVerMajor": true
       }
     },
@@ -4680,7 +4566,7 @@
         "express",
         "request"
       ],
-      "range": "<=6.15.4",
+      "range": "<=6.15.5",
       "nodes": [
         "node_modules/grunt-retire/node_modules/qs",
         "node_modules/npm/node_modules/request/node_modules/qs",
@@ -4969,12 +4855,29 @@
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
           },
           "range": ">=2.0.0-alpha <5.7.2"
+        },
+        {
+          "source": 1253090,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<5.7.3"
         }
       ],
       "effects": [
         "npm"
       ],
-      "range": "2.0.0-alpha - 5.7.1",
+      "range": "<=5.7.2",
       "nodes": [
         "node_modules/fsevents/node_modules/semver",
         "node_modules/npm/node_modules/semver",
@@ -6667,15 +6570,15 @@
       "info": 0,
       "low": 8,
       "moderate": 47,
-      "high": 63,
+      "high": 62,
       "critical": 40,
-      "total": 158
+      "total": 157
     },
     "dependencies": {
       "prod": 396,
       "dev": 1016,
       "optional": 116,
-      "peer": 0,
+      "peer": 2,
       "peerOptional": 0,
       "total": 1479
     }

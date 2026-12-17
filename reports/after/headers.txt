@@ -1,7 +1,17 @@
-=== HEADERS (fixed) ===
+# GET /login (через reverse proxy 127.0.0.1:4000) — 2026-12-17T12:49:30Z
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 12:49:30 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 7244
+Connection: keep-alive
 X-Frame-Options: SAMEORIGIN
 X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=86400
+X-XSS-Protection: 1; mode=block
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
 X-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
-set-cookie: sessionId=s%3AMvUs66_nVzEJMBerRTClfPxYmDpviyqm.7lkBkB8SMCqzJrLFf%2B8Gd8%2BOt7SBLU46g6kRBglOGgw; Path=/; HttpOnly; SameSite=Lax
+X-WebKit-CSP: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+ETag: W/"1c4c-4ef8duntY0yst2+884Gk+UZmP3U"
+set-cookie: sessionId=s%3ANCaWGOuiPoWjmtzBVBghH8jm2tOt1OFh.v8I6tDtlNmtSBchTn5j4IpFtZYOLSfZM6ldERISnFB0; Path=/; HttpOnly; SameSite=Lax
+

@@ -89,17 +89,27 @@ test("V6 Broken access control: звичайний користувач не м�
     assert.notEqual(res.status, 200, "сторінка адміністратора доступна user1");
 });
 
-test("V7 Stored XSS: тег <script> у /memos не рендериться як активний", async () => {
+test("V7 XSS: поля профілю (firstName/lastName) екрануються у відповіді", async () => {
+    // Профіль відображає введені firstName/lastName і у формі (value="{{lastName}}"),
+    // і в навбарі ({{firstName}} {{lastName}}). За autoescape:false payload
+    // потрапляє у HTML без екранування (розрив атрибута + активний <script>).
     const marker = `xss${Date.now()}`;
-    const body = new URLSearchParams({ memo: `<script>window.${marker}=1</script>` });
-    const token = await csrfToken("/memos", user1.cookie);
+    const payload = `"><script>window.${marker}=1</script>`;
+    const token = await csrfToken("/profile", user1.cookie);
+    const body = new URLSearchParams({
+        firstName: "John", lastName: payload,
+        ssn: "123-45-6789", dob: "1990-01-01", address: "1 A St",
+        bankAcc: "12345678", bankRouting: "00000000"
+    });
     if (token) body.set("_csrf", token);
-    await fetch(`${BASE}/memos`, {
+    const res = await fetch(`${BASE}/profile`, {
         method: "POST", redirect: "manual",
         headers: { "content-type": "application/x-www-form-urlencoded", cookie: user1.cookie }, body
     });
-    const text = await (await get("/memos", user1.cookie)).text();
-    assert.ok(!text.includes(`<script>window.${marker}=1</script>`), "скрипт збережено без екранування");
+    const posted = await res.text();
+    const dash = await (await get("/dashboard", user1.cookie)).text();
+    assert.ok(!(posted + dash).includes(`<script>window.${marker}=1</script>`),
+        "введене ім'я відображається без екранування — активний XSS у профілі");
 });
 
 test("V8 CSRF: POST /profile без токена відхиляється", async () => {
@@ -111,10 +121,27 @@ test("V8 CSRF: POST /profile без токена відхиляється", asyn
     assert.equal(res.status, 403, `запит без CSRF-токена прийнято (статус ${res.status})`);
 });
 
-test("V9 Сесійна cookie має HttpOnly і не розкриває технологію", async () => {
+test("V9 Сесійна cookie: HttpOnly, SameSite і нестандартна назва", async () => {
     const sc = user1.setCookie;
     assert.match(sc, /HttpOnly/i, "cookie без HttpOnly");
+    assert.match(sc, /SameSite=(Lax|Strict)/i, "cookie без атрибута SameSite — вразливість до CSRF");
     assert.ok(!/connect\.sid/.test(sc), "стандартна назва connect.sid розкриває Express");
+});
+
+test("V8b CSRF-функційність: адмін зберігає пільги з токеном (форма містить _csrf)", async () => {
+    // Регресія на виправлення csurf: форма POST /benefits має містити _csrf,
+    // інакше після ввімкнення csurf адміністратор отримує 403 при збереженні.
+    const admin = await login("admin", "Admin_123");
+    const page = await (await get("/benefits", admin.cookie)).text();
+    const token = (page.match(/name="_csrf" value="([^"]+)"/) || [])[1];
+    const userId = (page.match(/name="userId" value="([^"]+)"/) || [])[1];
+    assert.ok(token, "форма /benefits не містить поля _csrf — адмін отримає 403");
+    const body = new URLSearchParams({ userId, benefitStartDate: "2026-01-01", _csrf: token });
+    const res = await fetch(`${BASE}/benefits`, {
+        method: "POST", redirect: "manual",
+        headers: { "content-type": "application/x-www-form-urlencoded", cookie: admin.cookie }, body
+    });
+    assert.notEqual(res.status, 403, `збереження пільг відхилено (статус ${res.status})`);
 });
 
 test("V10 Заголовки безпеки та відсутність X-Powered-By", async () => {
