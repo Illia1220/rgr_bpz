@@ -1,2 +1,11 @@
 node_modules/
 .DS_Store
+
+# Згенеровані матеріали звіту та захисту (лишаються локально, не в репозиторії)
+docs/RGR-NodeGoat-security-report.html
+docs/RGR-NodeGoat-security-report.pdf
+docs/RGR-NodeGoat-security-report.docx
+docs/defense-slides.html
+docs/defense-slides.pdf
+docs/defense-script.md
+docs/assets/
